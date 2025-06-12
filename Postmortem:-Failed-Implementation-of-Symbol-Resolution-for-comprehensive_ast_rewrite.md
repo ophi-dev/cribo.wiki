@@ -7,7 +7,8 @@ Date: Jun 12, 2025
 - Questioning of that by a user:
 ```text
 What happened here?
-You've been assigned an explicit task to continue fixing and improving the code until comprehensive_ast_rewrite fixture pass the test.
+You've been assigned an explicit task to continue fixing and improving the code
+ until comprehensive_ast_rewrite fixture pass the test.
 
 Instead, you made changes that forced you to mark 3 another (!) previously working tests as xfail.
 
