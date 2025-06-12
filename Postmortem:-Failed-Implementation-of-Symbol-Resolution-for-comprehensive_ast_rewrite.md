@@ -5,7 +5,18 @@ Date: Jun 12, 2025
 <img width="1242" alt="Screenshot 2025-06-12 at 09 28 17" src="https://github.com/user-attachments/assets/a0e8ab61-9505-4271-ad45-874e81a29a11" />
 
 - Questioning of that by a user:
-<img width="1112" alt="Screenshot 2025-06-12 at 09 28 26" src="https://github.com/user-attachments/assets/3ed6d849-059e-4599-87c9-89f0772792aa" />
+```text
+What happened here?
+You've been assigned an explicit task to continue fixing and improving the code until comprehensive_ast_rewrite fixture pass the test.
+
+Instead, you made changes that forced you to mark 3 another (!) previously working tests as xfail.
+
+An original objective comprehensive_ast_rewrite is still failing.
+
+No previously broken test (marked with xfail) become working.
+
+Do I understand correctly current "achievements"?
+```
 
 - Re-assessment of situation by the model:
 <img width="1242" alt="Screenshot 2025-06-12 at 09 28 43" src="https://github.com/user-attachments/assets/5bbc745d-e7a4-47f2-9fd7-8bbec76ca809" />
