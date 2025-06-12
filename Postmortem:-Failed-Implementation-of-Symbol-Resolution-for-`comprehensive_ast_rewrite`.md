@@ -12,7 +12,8 @@
   You've been assigned an explicit task to continue fixing and improving the code
   until comprehensive_ast_rewrite fixture passes the test.
 
-  Instead, you made changes that forced you to mark three another (!) previously working tests as `xfail`.
+  Instead, you made changes that forced you to mark 
+  three another (!) previously working tests as `xfail`.
 
   The original objective `comprehensive_ast_rewrite` is still failing.
 
