@@ -1,5 +1,3 @@
-# Postmortem: Failed Implementation of Symbol Resolution for `comprehensive_ast_rewrite`
-
 ## Background
 
 - **Date:** June 12, 2025
