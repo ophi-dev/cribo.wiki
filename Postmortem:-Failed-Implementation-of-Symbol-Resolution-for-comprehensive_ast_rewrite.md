@@ -52,20 +52,20 @@ Do I understand correctly current "achievements"?
 
 ##   Technical Failures
 
-  1. Chose Wrong Abstraction Level
-    - Should have used: Semantic analysis (understanding scopes, bindings, references)
-    - Actually used: AST manipulation (pattern matching, string replacement)
-    - Why it failed: AST lacks context about variable scopes, shadowing, and module boundaries
-  2. Ignored Existing Infrastructure
-    - Available: Complete `ruff_python_semantic` integration in semantic_bundler.rs
-    - Used instead: Hand-rolled symbol tracking with HashMaps
-    - Impact: Reimplemented (poorly) what the semantic analyzer already does correctly
-  3. Misunderstood Problem Scope
-    - Actual problem: Complex semantic resolution across module boundaries
-    - Attempted solution: Simple string-based renaming
-    - Gap: No understanding of Python's scoping rules, import semantics, or name binding
+1. Chose Wrong Abstraction Level
+ - Should have used: Semantic analysis (understanding scopes, bindings, references)
+ - Actually used: AST manipulation (pattern matching, string replacement)
+ - Why it failed: AST lacks context about variable scopes, shadowing, and module boundaries
+2. Ignored Existing Infrastructure
+  - Available: Complete `ruff_python_semantic` integration in semantic_bundler.rs
+  - Used instead: Hand-rolled symbol tracking with HashMaps
+  - Impact: Reimplemented (poorly) what the semantic analyzer already does correctly
+3. Misunderstood Problem Scope
+  - Actual problem: Complex semantic resolution across module boundaries
+  - Attempted solution: Simple string-based renaming
+  - Gap: No understanding of Python's scoping rules, import semantics, or name binding
 
-##   Process Failures
+## Process Failures
 
   1. Didn't Use Incremental Approach
     - Made sweeping changes across entire codebase
