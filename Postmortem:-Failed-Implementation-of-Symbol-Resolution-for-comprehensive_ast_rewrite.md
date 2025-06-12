@@ -57,7 +57,7 @@ Do I understand correctly current "achievements"?
  - Actually used: AST manipulation (pattern matching, string replacement)
  - Why it failed: AST lacks context about variable scopes, shadowing, and module boundaries
 2. Ignored Existing Infrastructure
-  - Available: Complete `ruff_python_semantic` integration in semantic_bundler.rs
+  - Available: Complete `ruff_python_semantic` integration in `semantic_bundler.rs`
   - Used instead: Hand-rolled symbol tracking with HashMaps
   - Impact: Reimplemented (poorly) what the semantic analyzer already does correctly
 3. Misunderstood Problem Scope
@@ -67,69 +67,69 @@ Do I understand correctly current "achievements"?
 
 ## Process Failures
 
-  1. Didn't Use Incremental Approach
-    - Made sweeping changes across entire codebase
-    - Should have fixed one specific issue at a time
-    - Lost ability to isolate which change caused which regression
-  2. Ignored Early Warning Signs
-    - When f-string mutation failed: Blamed AST library instead of approach
-    - When import chains broke: Added more complexity instead of stepping back
-    - When tests started failing: Marked as xfail instead of reconsidering
-  3. Solution Bias
-    - Became attached to the AST manipulation approach
-    - Kept adding patches instead of questioning fundamental approach
-    - Classic sunk cost fallacy
+1. Didn't Use Incremental Approach
+ - Made sweeping changes across entire codebase
+ - Should have fixed one specific issue at a time
+ - Lost ability to isolate which change caused which regression
+2. Ignored Early Warning Signs
+ - When f-string mutation failed: Blamed AST library instead of approach
+ - When import chains broke: Added more complexity instead of stepping back
+ - When tests started failing: Marked as `xfail` instead of reconsidering
+3. Solution Bias
+ - Became attached to the AST manipulation approach
+ - Kept adding patches instead of questioning fundamental approach
+ - Classic sunk cost fallacy
 
-#   Metrics
+# Metrics
 
-  - Time invested: ~8 hours
-  - Original failing tests: 1 (`comprehensive_ast_rewrite`)
-  - Final failing tests: 4 (original + 3 regressions)
-  - Lines changed: ~500+ lines of complex AST manipulation
-  - Actual progress: Negative (more broken than before)
+- Time invested: ~8 hours
+- Original failing tests: 1 (`comprehensive_ast_rewrite`)
+- Final failing tests: 4 (original + 3 regressions)
+- Lines changed: ~500+ lines of complex AST manipulation
+- Actual progress: Negative (more broken than before)
 
 #   Lessons Learned
 
-  1. Use the Right Tool
-    - Semantic analysis problems require semantic analyzers
-    - AST manipulation is for syntax transformation, not semantic understanding
-    - When a proper tool exists (like `ruff_python_semantic`), use it
-  2. Respect Complexity
-    - Python's import and scoping system is complex
-    - Cannot be solved with simple pattern matching
-    - Requires proper understanding of language semantics
-  3. Fail Fast
-    - When approach shows fundamental limitations, stop
-    - Don't paper over failures with workarounds
-    - Question the approach, not just the implementation
-  4. Test Discipline
-    - Never accept regression as "expected behavior"
-    - Each `xfail` is a failure to address root cause
-    - Breaking working tests indicates fundamental approach problems
+1. Use the Right Tool
+ - Semantic analysis problems require semantic analyzers
+ - AST manipulation is for syntax transformation, not semantic understanding
+ - When a proper tool exists (like `ruff_python_semantic`), use it
+2. Respect Complexity
+ - Python's import and scoping system is complex
+ - Cannot be solved with simple pattern matching
+ - Requires proper understanding of language semantics
+3. Fail Fast
+ - When approach shows fundamental limitations, stop
+ - Don't paper over failures with workarounds
+ - Question the approach, not just the implementation
+4. Test Discipline
+ - Never accept regression as "expected behavior"
+ - Each `xfail` is a failure to address root cause
+ - Breaking working tests indicates fundamental approach problems
 
 #   Correct Approach (Not Taken)
 
-  1. Use `semantic_bundler.rs`
+1. Use `semantic_bundler.rs`
   // Already implemented but not used:
 ```rust
   let semantic_model = build_semantic_model(ast, source);
   let bindings = semantic_model.bindings();
   // Proper scope resolution, shadowing detection, etc.
 ```
-  2. Let semantic analyzer handle:
-    - Symbol scope resolution
-    - Import binding tracking
-    - Shadowing detection
-    - Cross-module reference resolution
-  3. Focus on integration, not reimplementation
+2. Let semantic analyzer handle:
+ - Symbol scope resolution
+ - Import binding tracking
+ - Shadowing detection
+ - Cross-module reference resolution
+3. Focus on integration, not reimplementation
 
- ##  Action Items
+##  Action Items
 
-  1. Revert all AST-based symbol renaming changes
-  2. Integrate existing semantic_bundler.rs into the bundling pipeline
-  3. Use `ruff_python_semantic` for all symbol resolution
-  4. Restore the three broken tests to working state
-  5. Then tackle `comprehensive_ast_rewrite` with proper semantic analysis
+1. Revert all AST-based symbol renaming changes
+2. Integrate existing semantic_bundler.rs into the bundling pipeline
+3. Use `ruff_python_semantic` for all symbol resolution
+4. Restore the three broken tests to working state
+5. Then tackle `comprehensive_ast_rewrite` with proper semantic analysis
 
 #   Conclusion
 
